@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blo0d Vortex | Clan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="site-status-overlay" class="site-status-overlay">
+        <div class="status-message">
+            <h2>Сайт временно закрыт</h2>
+            <p>Ведутся технические работы. Приносим свои извинения за неудобства.</p>
+            <button id="admin-shield-btn" class="admin-shield-button"></button>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="header-container">
+            <h1 class="clan-name">BLOOD VORTEX</h1>
+            <div id="kyiv-clock" class="clock"></div>
+            <nav class="nav">
+                <a href="#about" class="nav-link">О нас</a>
+                <a href="#news" class="nav-link">Новости</a>
+                <a href="#tournaments" class="nav-link">Турниры</a>
+                <a href="#join" class="nav-link">Вступить</a>
+            </nav>
+            <button id="admin-toggle-btn" class="admin-button"></button>
+            <div id="admin-menu" class="admin-menu">
+                <div class="admin-menu-inner">
+                    <h3>Вход администратора</h3>
+                    <input type="password" id="admin-password" placeholder="Пароль">
+                    <button id="admin-login-btn">Войти</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <div class="hero-container">
+                <h2 class="hero-title">Команда, которая не знает пощады.</h2>
+                <a href="#join" class="cta-button">Присоединиться</a>
+            </div>
+        </section>
+
+        <section id="about" class="section about-section">
+            <div class="section-container">
+                <h2 class="section-title">О нас</h2>
+                <div class="about-block">
+                    <p>Blo0d Vortex — это не просто клан. Это сообщество профессиональных игроков, объединенных одной целью — доминировать на киберспортивной арене Standoff 2. Мы постоянно тренируемся, оттачиваем тактику и ищем новых, талантливых игроков, чтобы стать лучшими в мире.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="news" class="section news-section">
+            <div class="section-container">
+                <h2 class="section-title">Свежие новости</h2>
+                <div id="news-list" class="news-grid"></div>
+            </div>
+        </section>
+
+        <section id="tournaments" class="section tournaments-section">
+            <div class="section-container">
+                <h2 class="section-title">Расписание турниров</h2>
+                <div id="tournament-list" class="tournament-list"></div>
+            </div>
+        </section>
+
+        <section id="join" class="section join-section">
+            <div class="section-container">
+                <h2 class="section-title">Вступить в клан</h2>
+                <div class="join-info-block">
+                    <p>Хочешь стать частью нашей команды? Присоединяйся к нам в Telegram. Мы всегда рады новым талантам!</p>
+                    <a href="https://t.me/your_telegram_link" target="_blank" class="join-button">Наш Telegram</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 BLOOD VORTEX. Все права защищены.</p>
+    </footer>
+
+    <div id="admin-panel" class="admin-panel-hidden">
+        <div class="panel-header">
+            <h3>Панель разработчика</h3>
+            <button id="panel-close-btn">Закрыть</button>
+        </div>
+        <div class="panel-options">
+            <div class="option-block">
+                <h4>Статус сайта</h4>
+                <p>Сайт сейчас: <span id="site-status-text"></span></p>
+                <button id="toggle-site-btn">Выключить сайт</button>
+            </div>
+        </div>
+        
+        <div class="panel-content">
+            <div class="content-section">
+                <h4>Управление новостями</h4>
+                <button id="add-news-btn" class="panel-add-btn">Добавить новость</button>
+                <ul id="admin-news-list" class="admin-list"></ul>
+            </div>
+            <div class="content-section">
+                <h4>Управление турнирами</h4>
+                <button id="add-tournament-btn" class="panel-add-btn">Добавить турнир</button>
+                <ul id="admin-tour-list" class="admin-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="news-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h4>Создание новости</h4>
+            <input type="text" id="news-title-input" placeholder="Заголовок">
+            <textarea id="news-desc-input" placeholder="Текст новости"></textarea>
+            <button id="save-news-btn">Сохранить</button>
+            <button class="modal-close-btn">Отмена</button>
+        </div>
+    </div>
+    
+    <div id="tour-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h4>Создание турнира</h4>
+            <input type="text" id="tour-title-input" placeholder="Название турнира">
+            <input type="text" id="tour-desc-input" placeholder="Краткое описание">
+            <label>Дата и время начала:</label>
+            <input type="datetime-local" id="tour-start-input">
+            <label>Дата и время окончания:</label>
+            <input type="datetime-local" id="tour-end-input">
+            <button id="save-tour-btn">Сохранить</button>
+            <button class="modal-close-btn">Отмена</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
